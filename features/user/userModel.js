@@ -6,9 +6,9 @@ async function getAllUsers() {
 }
 
 async function createUser(data) {
-    const { id, name, email, passwordHash, phone, profileImageUrl } = data;
-    const query = `INSERT INTO Users (id, name, email, passwordHash, phone, profileImageUrl) VALUES (?, ?, ?, ?, ?, ?)`;
-    await pool.execute(query, [id, name, email, passwordHash, phone, profileImageUrl]);
+    const { id, firstName, lastName, email, password, phone, profileImageUrl } = data;
+    const query = `INSERT INTO Users (id, firstName, lastName, email, passwordHash, phone, profileImageUrl) VALUES (?, ?, ?, ?, ?, ?, ?)`;
+    await pool.execute(query, [id, firstName, lastName, email, password, phone, profileImageUrl]);
     return data;
 }
 
@@ -23,9 +23,9 @@ async function getUserByEmail(email) {
 }
 
 async function updateUser(id, data) {
-    const { name, phone, profileImageUrl } = data;
-    const query = `UPDATE Users SET name = ?, phone = ?, profileImageUrl = ?, updatedAt = CURRENT_TIMESTAMP WHERE id = ?`;
-    await pool.execute(query, [name, phone, profileImageUrl, id]);
+    const { firstName, lastName, phone, profileImageUrl } = data;
+    const query = `UPDATE Users SET firstName = ?, lastName = ?, phone = ?, profileImageUrl = ? WHERE id = ?`;
+    await pool.execute(query, [firstName, lastName, phone, profileImageUrl, id]);
     return getUserById(id);
 }
 

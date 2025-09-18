@@ -25,10 +25,10 @@ async function getAllUsers() {
 }
 
 async function createUser(data) {
-    const hashedPassword = await bcrypt.hash(data.passwordHash, 10);
+    const hashedPassword = await bcrypt.hash(data.password, 10);
 
     data.id = uuidv4();
-    data.passwordHash = hashedPassword;
+    data.password = hashedPassword;
 
     return userModel.createUser(data);
 }

@@ -1,6 +1,7 @@
 CREATE TABLE IF NOT EXISTS Users (
     id CHAR(36) PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
+    firstName VARCHAR(50) NOT NULL,
+    lastName VARCHAR(50),
     email VARCHAR(100) UNIQUE NOT NULL,
     passwordHash VARCHAR(255) NOT NULL,
     phone VARCHAR(20),

@@ -70,12 +70,9 @@ async function getUser(req, res, next) {
 async function updateUser(req, res, next) {
     try {
         const userId = req.params.id;
-        console.log(userId);
-        console.log(req.user.userId)
         if(req.user.userId !== userId){
             return res.status(403).json({message: 'You are not allowed to update this account'})
         }
-
         const user = await userService.updateUser(req.params.id, req.body);
         res.json(user);
     } catch (err) {
