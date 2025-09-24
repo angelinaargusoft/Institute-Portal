@@ -67,13 +67,13 @@ async function getUser(req, res, next) {
     }
 }
 
-async function updateUser(req, res, next) {
+async function changePassword(req, res, next) {
     try {
         const userId = req.params.id;
-        if(req.user.userId !== userId){
-            return res.status(403).json({message: 'You are not allowed to update this account'})
-        }
-        const user = await userService.updateUser(req.params.id, req.body);
+        // if(req.user.userId !== userId){
+        //     return res.status(403).json({message: 'You are not allowed to update this account'})
+        // }
+        const user = await userService.changePassword(req.params.id, req.body);
         res.json(user);
     } catch (err) {
         next(err);
@@ -84,9 +84,10 @@ async function deleteUser(req, res, next) {
     try {
         const userId = req.params.id;
 
-        if(req.user.userId !== userId){
-            return res.status(403).json({message: 'You are not allowed to delete this account'})
-        }
+        // if(req.user.userId !== userId){
+        //     return res.status(403).json({message: 'You are not allowed to delete this account'})
+        // }
+        
         await userService.deleteUser(req.params.id);
         res.status(204).end();
     } catch (err) {
@@ -94,4 +95,4 @@ async function deleteUser(req, res, next) {
     }
 }
 
-module.exports = { loginUser, refreshToken, getAllUsers, createUser, getUser, updateUser, deleteUser };
+module.exports = { loginUser, refreshToken, getAllUsers, createUser, getUser, changePassword, deleteUser };

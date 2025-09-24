@@ -6,9 +6,9 @@ async function getAllUsers() {
 }
 
 async function createUser(data) {
-    const { id, firstName, lastName, email, password, phone, profileImageUrl } = data;
-    const query = `INSERT INTO Users (id, firstName, lastName, email, passwordHash, phone, profileImageUrl) VALUES (?, ?, ?, ?, ?, ?, ?)`;
-    await pool.execute(query, [id, firstName, lastName, email, password, phone, profileImageUrl]);
+    const { id, email, password } = data;
+    const query = `INSERT INTO Users (id, email, password) VALUES (?, ?, ?)`;
+    await pool.execute(query, [id, email, password]);
     return data;
 }
 
@@ -22,10 +22,9 @@ async function getUserByEmail(email) {
     return rows[0];
 }
 
-async function updateUser(id, data) {
-    const { firstName, lastName, phone, profileImageUrl } = data;
-    const query = `UPDATE Users SET firstName = ?, lastName = ?, phone = ?, profileImageUrl = ? WHERE id = ?`;
-    await pool.execute(query, [firstName, lastName, phone, profileImageUrl, id]);
+async function changePassword(id, newPassword) {
+    const query = `UPDATE Users SET password = ? WHERE id = ?`;
+    await pool.execute(query, [newPassword, id]);
     return getUserById(id);
 }
 
@@ -33,4 +32,4 @@ async function deleteUser(id) {
     await pool.execute(`DELETE FROM Users WHERE id = ?`, [id]);
 }
 
-module.exports = { getAllUsers, createUser, getUserById, getUserByEmail, updateUser, deleteUser };
+module.exports = { getAllUsers, createUser, getUserById, getUserByEmail, changePassword, deleteUser };

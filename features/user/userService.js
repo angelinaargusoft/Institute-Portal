@@ -37,12 +37,29 @@ async function getUser(id) {
     return userModel.getUserById(id);
 }
 
-async function updateUser(id, data) {
-    return userModel.updateUser(id, data);
+async function changePassword(id, data) {
+    const {oldPassword, newPassword} = data;
+    const user = await userModel.getUserById(id);
+
+    if(!user){
+        throw new Error("user not found")
+    }
+
+    let finalPassword = user.password;
+
+    if(oldPassword && newPassword){
+        const isMatch = await bcrypt.compare(oldPassword, user.password);
+        if(!isMatch){
+            throw new Error("Old password is incorrect");
+        }
+        finalPassword = await bcrypt.hash(newPassword, 10);
+    }
+
+    return userModel.changePassword(id, finalPassword);
 }
 
 async function deleteUser(id) {
     return userModel.deleteUser(id);
 }
 
-module.exports = { loginUser, getAllUsers, createUser, getUser, updateUser, deleteUser };
+module.exports = { loginUser, getAllUsers, createUser, getUser, changePassword, deleteUser };
